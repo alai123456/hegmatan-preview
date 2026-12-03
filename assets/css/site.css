@@ -45,6 +45,9 @@
   --radius:18px;
   --header-h:64px;
   --bar-h:72px;
+  --wa-fab-size:56px;
+  --wa-fab-gap:.75rem;
+  --wa-fab-space:calc(var(--wa-fab-size) + var(--wa-fab-gap));
   --max:1180px;
   --font:"Vazirmatn", Tahoma, "Segoe UI", sans-serif;
 }
@@ -60,7 +63,7 @@ body{
   font-size:16.5px;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
-  padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom));
+  padding-bottom:calc(var(--bar-h) + var(--wa-fab-space) + env(safe-area-inset-bottom));
 }
 img{max-width:100%;height:auto;display:block}
 a{color:var(--terra);text-decoration-thickness:1px;text-underline-offset:3px}
@@ -147,7 +150,7 @@ ul,ol{margin:0 0 1em;padding-inline-start:1.2em}
   content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(20,16,12,.18) 0%,rgba(20,16,12,.28) 35%,rgba(16,12,9,.82) 100%);
 }
-.hero-inner{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:4.2rem 1.15rem 1.5rem;width:100%}
+.hero-inner{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:4.2rem 1.15rem calc(1.5rem + var(--wa-fab-space));width:100%}
 .eyebrow{
   display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.08em;
   text-transform:uppercase;opacity:.9;margin-bottom:.7rem;
@@ -169,6 +172,9 @@ ul,ol{margin:0 0 1em;padding-inline-start:1.2em}
 .btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff}
 .btn-outline{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
 .btn-outline:hover{background:var(--paper-2);color:var(--ink)}
+.btn-wa{background:#128C7E;color:#fff;border-color:#128C7E}
+.btn-wa:hover{background:#0e6e63;color:#fff}
+.btn-wa svg{width:1.1em;height:1.1em;flex:0 0 auto}
 .btn-disabled,.btn[aria-disabled="true"]{
   background:var(--paper-2);color:var(--ink-3);border:1px dashed var(--rule-strong);
   pointer-events:none;cursor:not-allowed;
@@ -370,6 +376,23 @@ textarea{min-height:120px;resize:vertical}
 }
 .sticky-bar .btn{width:100%;padding:.8rem .5rem;font-size:.92rem}
 .sticky-bar.is-3{grid-template-columns:1fr 1fr 1fr}
+
+/* floating WhatsApp button — sits above the sticky action bar */
+.wa-fab{
+  position:fixed;z-index:60;
+  inset-block-end:calc(var(--bar-h) + var(--wa-fab-gap) + env(safe-area-inset-bottom));
+  inset-inline-end:.9rem;
+  width:var(--wa-fab-size);height:var(--wa-fab-size);border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#25D366;color:#fff;
+  box-shadow:0 8px 22px rgba(18,140,64,.32);
+  text-decoration:none;
+}
+.wa-fab:hover,.wa-fab:focus-visible{background:#1ebe5d;color:#fff}
+.wa-fab svg{width:28px;height:28px;display:block}
+@media(min-width:900px){
+  .wa-fab{width:58px;height:58px}
+}
 
 /* utility */
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
